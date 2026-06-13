@@ -439,7 +439,7 @@
     .tag-blue { background: var(--main-light); color: var(--main); }
     .tag-yellow { background: #FFF3CC; color: #7A5800; }
     .tag-orange { background: #FFF0E0; color: #BB4400; }
-    .tag-green { background: #E8FAF0; color: #147A3B; }
+    .tag-green { background: #E8FAF0; color: #147A3B; font-size: 14px; padding: 5px 14px; }
     .tag-red { background: #FDECEA; color: #C0392B; }
 
     /* ===== 強調ボックス ===== */
@@ -463,6 +463,12 @@
       border-color: var(--accent-orange);
     }
 
+    /* パンフレット注意ボックス（赤系） */
+    .notice-box.red {
+      background: #FDECEA;
+      border-color: #E53935;
+    }
+
     /* ===== コース比較 ===== */
     .course-grid {
       display: grid;
@@ -479,26 +485,26 @@
       text-align: center;
     }
 
-    .course-card.pro {
+    .course-link {
       border: 2px solid var(--main);
+      text-decoration: none;
+      color: var(--text);
+      transition: background 0.2s, transform 0.1s, box-shadow 0.2s;
+    }
+
+    .course-link:hover {
+      background: var(--main-light);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .course-link:active {
+      transform: scale(0.97);
     }
 
     .course-name {
       font-size: 13px;
       font-weight: 900;
       margin-bottom: 6px;
-    }
-
-    .course-num {
-      font-size: 28px;
-      font-weight: 900;
-      color: var(--main);
-      line-height: 1;
-    }
-
-    .course-unit {
-      font-size: 12px;
-      color: var(--text-muted);
     }
 
     /* ===== お知らせカード ===== */
@@ -651,10 +657,10 @@
         </div>
       </div>
 
-      <!-- LINE URL: https://lin.ee/zqqE6l0 -->
-      <a href="https://lin.ee/zqqE6l0" target="_blank" rel="noopener" class="btn btn-line">💬 公式LINEで問い合わせる</a>
-      <!-- 作品提出フォームURL: 以下を差し替えてください -->
-      <a href="#" class="btn btn-primary">📤 作品提出フォームへ</a>
+      <!-- LINE URL: https://lin.ee/vs7y4mi -->
+      <a href="https://lin.ee/vs7y4mi" target="_blank" rel="noopener" class="btn btn-line">💬 出展者専用公式LINEで問い合わせる</a>
+      <!-- 作品提出フォームURL -->
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLScMIbFxOua5_pREJCwDInyow34lfCiMdpKKX_6WZCQtRLE2qA/viewform?usp=header" target="_blank" rel="noopener" class="btn btn-primary">📤 作品提出フォームへ</a>
       <a href="#faq" class="btn btn-outline">❓ FAQを見る</a>
     </div>
   </div>
@@ -675,8 +681,8 @@
         <a href="#sales" class="jump-btn">🛒 販売について</a>
         <a href="#faq" class="jump-btn">❓ FAQ</a>
         <a href="#news" class="jump-btn">📢 最新情報</a>
-        <!-- LINE URL: https://lin.ee/zqqE6l0 -->
-        <a href="https://lin.ee/zqqE6l0" target="_blank" rel="noopener" class="jump-btn line">💬 公式LINE</a>
+        <!-- LINE URL: https://lin.ee/vs7y4mi -->
+        <a href="https://lin.ee/vs7y4mi" target="_blank" rel="noopener" class="jump-btn line">💬 公式LINE</a>
       </div>
     </div>
   </div>
@@ -758,18 +764,20 @@
 
       <h3 style="font-size: 16px; font-weight: 700; margin: 20px 0 12px;">出展コース</h3>
       <div class="course-grid">
-        <div class="course-card">
+        <a href="#everyone" class="course-card course-link">
           <p class="course-name">🌸 誰でもエントリー</p>
           <p style="font-size: 12px; color: var(--text-muted);">データ提出 / 印刷展示</p>
-        </div>
-        <div class="course-card pro">
+          <p style="font-size: 11px; color: var(--main); margin-top: 8px; font-weight: 700;">詳細を見る →</p>
+        </a>
+        <a href="#pro" class="course-card course-link">
           <p class="course-name">⭐ プロフェッショナル</p>
           <p style="font-size: 12px; color: var(--text-muted);">実物作品の展示</p>
-        </div>
+          <p style="font-size: 11px; color: var(--main); margin-top: 8px; font-weight: 700;">詳細を見る →</p>
+        </a>
       </div>
 
       <div class="card">
-        <p class="card-title">💰 出展料</p>
+        <p class="card-title">💰 出展料（共通）</p>
         <ul class="info-list">
           <li><span class="label">一般</span><span class="value"><strong>5,000円</strong></span></li>
           <li><span class="label">子ども・<br>障がい者</span><span class="value"><strong>無料</strong></span></li>
@@ -823,19 +831,19 @@
         </ul>
       </div>
 
-      <!-- 作品提出フォームURL: 以下を差し替えてください -->
-      <a href="#" class="btn btn-primary" style="margin-top: 8px;">📤 作品提出フォームへ</a>
+      <!-- 作品提出フォームURL -->
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLScMIbFxOua5_pREJCwDInyow34lfCiMdpKKX_6WZCQtRLE2qA/viewform?usp=header" target="_blank" rel="noopener" class="btn btn-primary" style="margin-top: 8px;">📤 作品提出フォームへ</a>
 
       <h3 style="font-size: 16px; font-weight: 700; margin: 24px 0 12px;">展示後の巡回展示について</h3>
+      <div class="card" style="margin-bottom: 12px;">
+        <p style="font-size: 14px; line-height: 1.8;">
+          100人のアーティスト展終了後、<strong>天神 ONE FUKUOKA BLDG.（ワンビル）内 蔦屋書店</strong>にて展示予定です（8月中）。<br>
+          その後、<strong>プリンスホテルももち浜</strong>にて展示予定です。
+        </p>
+      </div>
       <div class="notice-box orange">
         <strong>📍 こちらは「誰でもエントリー作品」のみ対象です。</strong><br>
         プロフェッショナル作品の巡回展示はありません。
-      </div>
-      <div class="card" style="margin-top: 12px;">
-        <p style="font-size: 14px; line-height: 1.8;">
-          100人のアーティスト展終了後、<strong>天神 ONE FUKUOKA BLDG.（ワンビル）内 蔦屋書店</strong>にて展示予定です。<br>
-          その後、<strong>プリンスホテルももち浜</strong>にて展示予定です。
-        </p>
       </div>
     </div>
   </div>
@@ -880,13 +888,13 @@
           <li>作品写真</li>
           <li>作品タイトル</li>
           <li>パンフレット掲載コメント</li>
-          <li>キャプション</li>
+          <li>キャプション用コメント</li>
           <li>販売価格（希望者のみ）</li>
         </ul>
       </div>
 
-      <!-- プロフェッショナル申請フォームURL: 以下を差し替えてください -->
-      <a href="#" class="btn btn-primary" style="margin-top: 8px;">📤 プロフェッショナル申請フォームへ</a>
+      <!-- 作品提出フォームURL -->
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLScMIbFxOua5_pREJCwDInyow34lfCiMdpKKX_6WZCQtRLE2qA/viewform?usp=header" target="_blank" rel="noopener" class="btn btn-primary" style="margin-top: 8px;">📤 作品提出フォームへ</a>
     </div>
   </div>
 </section>
@@ -996,7 +1004,8 @@
     <div class="fade-in">
       <span class="section-label">Pamphlet</span>
       <h2 class="section-title">📄 パンフレット・キャプションについて</h2>
-      <div class="notice-box">
+      <!-- 赤系の目立つ注意ボックス -->
+      <div class="notice-box red">
         100人以上の作品を掲載するため、パンフレットやキャプションにはスペースの制限があります。<br><br>
         いただいた文章は、読みやすさや掲載スペースの都合上、<strong>一部編集・要約させていただく場合</strong>があります。<br>
         文字数が少なくなる可能性がありますので、あらかじめご了承ください。
@@ -1026,8 +1035,7 @@
       </div>
 
       <div class="notice-box info" style="margin: 16px 0;">
-        販売価格や作品コメントについては、Googleフォームにて収集予定です。<br>
-        詳細は改めてご案内します。
+        販売価格や作品コメントについては、Googleフォームにご記入ください。
       </div>
 
       <div class="card">
@@ -1036,8 +1044,8 @@
           100人のアーティスト展は、販売を目的とした展示会ではありません。<br>
           ただし、作品を販売してはいけないという意味ではありません。<br><br>
           私たちが最も大切にしているのは、<strong>人がチャレンジできる場所を作ること</strong>です。<br><br>
-          子どもや初めて出展する方、障がいのある方、自信がない方も安心して参加できる場所にしたい。
-          その想いをご理解いただけると幸いです。
+          <strong style="font-size: 16px; color: var(--text);">子どもや初めて出展する方、障がいのある方、自信がない方も安心して参加できる場所にしたい。<br>
+          その想いをご理解いただけると幸いです。</strong>
         </p>
       </div>
     </div>
@@ -1345,8 +1353,8 @@
         <br>
         ただし、まずはこのページをご確認いただけると助かります。
       </p>
-      <!-- LINE URL: https://lin.ee/zqqE6l0 -->
-      <a href="https://lin.ee/zqqE6l0" target="_blank" rel="noopener" class="btn btn-line">💬 公式LINEで問い合わせる</a>
+      <!-- LINE URL: https://lin.ee/vs7y4mi -->
+      <a href="https://lin.ee/vs7y4mi" target="_blank" rel="noopener" class="btn btn-line">💬 出展者専用公式LINEで問い合わせる</a>
     </div>
   </div>
 </section>
@@ -1379,8 +1387,8 @@
     <span class="nav-icon">❓</span>
     <span>FAQ</span>
   </a>
-  <!-- LINE URL: https://lin.ee/zqqE6l0 -->
-  <a href="https://lin.ee/zqqE6l0" target="_blank" rel="noopener" class="nav-item line-nav">
+  <!-- LINE URL: https://lin.ee/vs7y4mi -->
+  <a href="https://lin.ee/vs7y4mi" target="_blank" rel="noopener" class="nav-item line-nav">
     <span class="nav-icon">💬</span>
     <span>LINE</span>
   </a>
