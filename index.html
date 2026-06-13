@@ -1,0 +1,1438 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>出展者専用ページ｜第4回 100人のアーティスト展 2026夏</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+
+  <style>
+    /* ===== CSS変数 ===== */
+    :root {
+      --bg: #FAF8F3;
+      --main: #2D6CDF;
+      --main-light: #EBF1FC;
+      --main-dark: #1a4fa3;
+      --accent-yellow: #F5B700;
+      --accent-orange: #FF8A00;
+      --text: #222222;
+      --text-light: #555555;
+      --text-muted: #888888;
+      --border: #E5E0D5;
+      --card-bg: #FFFFFF;
+      --radius: 16px;
+      --radius-sm: 10px;
+      --shadow: 0 2px 12px rgba(0,0,0,0.08);
+      --shadow-lg: 0 4px 24px rgba(0,0,0,0.12);
+    }
+
+    /* ===== リセット ===== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: 'Noto Sans JP', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.8;
+      padding-bottom: 80px; /* 固定ナビ分 */
+    }
+
+    /* ===== フェードイン ===== */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ===== 共通ラッパー ===== */
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* ===== セクション共通 ===== */
+    section {
+      padding: 48px 0;
+    }
+    section + section {
+      border-top: 1px solid var(--border);
+    }
+
+    .section-label {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--main);
+      background: var(--main-light);
+      border-radius: 100px;
+      padding: 4px 12px;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+
+    .section-title {
+      font-size: 22px;
+      font-weight: 900;
+      line-height: 1.4;
+      margin-bottom: 20px;
+    }
+
+    /* ===== カード ===== */
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--main);
+    }
+
+    /* ===== ボタン ===== */
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 16px 20px;
+      border-radius: var(--radius-sm);
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      text-align: center;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.1s;
+    }
+    .btn:active {
+      transform: scale(0.98);
+    }
+    .btn-primary {
+      background: var(--main);
+      color: #fff;
+    }
+    .btn-primary:hover { opacity: 0.9; }
+
+    .btn-line {
+      background: #06C755;
+      color: #fff;
+    }
+    .btn-line:hover { opacity: 0.9; }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--main);
+      border: 2px solid var(--main);
+    }
+    .btn-outline:hover { background: var(--main-light); }
+
+    .btn-yellow {
+      background: var(--accent-yellow);
+      color: var(--text);
+    }
+    .btn-yellow:hover { opacity: 0.9; }
+
+    .btn + .btn {
+      margin-top: 10px;
+    }
+
+    /* ===== ファーストビュー ===== */
+    #hero {
+      background: linear-gradient(135deg, #EBF1FC 0%, #FFF8E8 100%);
+      padding: 40px 0 48px;
+      border-bottom: none;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: var(--accent-yellow);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 700;
+      border-radius: 100px;
+      padding: 5px 14px;
+      margin-bottom: 14px;
+    }
+
+    .hero-title {
+      font-size: 26px;
+      font-weight: 900;
+      line-height: 1.35;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    .hero-sub {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--main);
+      background: var(--main-light);
+      border-radius: 100px;
+      padding: 4px 14px;
+      margin-bottom: 16px;
+    }
+
+    .hero-body {
+      font-size: 14px;
+      color: var(--text-light);
+      margin-bottom: 24px;
+      line-height: 1.75;
+    }
+
+    .hero-date-card {
+      background: #fff;
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      margin-bottom: 24px;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-date-icon {
+      font-size: 24px;
+      flex-shrink: 0;
+    }
+
+    .hero-date-content {
+      font-size: 13px;
+    }
+
+    .hero-date-content strong {
+      display: block;
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    /* ===== ジャンプメニュー ===== */
+    #jump-menu {
+      background: var(--card-bg);
+      border-bottom: none;
+      padding: 32px 0;
+    }
+
+    .jump-title {
+      font-size: 18px;
+      font-weight: 900;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+
+    .jump-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .jump-btn {
+      display: block;
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 10px;
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      text-decoration: none;
+      text-align: center;
+      transition: background 0.2s, border-color 0.2s;
+      cursor: pointer;
+    }
+
+    .jump-btn:hover {
+      background: var(--main-light);
+      border-color: var(--main);
+      color: var(--main);
+    }
+
+    .jump-btn.line {
+      border-color: #06C755;
+      color: #06C755;
+    }
+
+    .jump-btn.line:hover {
+      background: #E8FAF0;
+    }
+
+    /* ===== 下部固定ナビ ===== */
+    #bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #fff;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      align-items: stretch;
+      z-index: 100;
+      height: 60px;
+      box-shadow: 0 -2px 12px rgba(0,0,0,0.08);
+    }
+
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 10px;
+      font-weight: 700;
+      flex: 1;
+      gap: 3px;
+      transition: color 0.2s;
+      cursor: pointer;
+    }
+
+    .nav-item:hover { color: var(--main); }
+
+    .nav-item.line-nav { color: #06C755; }
+
+    .nav-icon {
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    /* ===== アコーディオン（FAQ）===== */
+    .faq-item {
+      background: var(--card-bg);
+      border-radius: var(--radius-sm);
+      margin-bottom: 10px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .faq-question {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 16px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.6;
+      background: none;
+      border: none;
+      width: 100%;
+      text-align: left;
+      font-family: 'Noto Sans JP', sans-serif;
+      color: var(--text);
+      transition: background 0.2s;
+    }
+
+    .faq-question:hover { background: var(--bg); }
+
+    .faq-question .q-badge {
+      flex-shrink: 0;
+      background: var(--accent-yellow);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 900;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+
+    .faq-arrow {
+      margin-left: auto;
+      flex-shrink: 0;
+      font-size: 18px;
+      transition: transform 0.3s;
+      color: var(--text-muted);
+    }
+
+    .faq-item.open .faq-arrow {
+      transform: rotate(180deg);
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease;
+    }
+
+    .faq-answer-inner {
+      padding: 0 16px 16px 50px;
+      font-size: 14px;
+      color: var(--text-light);
+      line-height: 1.8;
+    }
+
+    .faq-answer-inner p + p {
+      margin-top: 10px;
+    }
+
+    .faq-answer-inner .address-box {
+      background: var(--bg);
+      border-radius: 8px;
+      padding: 12px;
+      margin-top: 10px;
+      font-size: 13px;
+    }
+
+    /* ===== データリスト ===== */
+    .info-list {
+      list-style: none;
+    }
+
+    .info-list li {
+      display: flex;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .info-list li:last-child { border-bottom: none; }
+
+    .info-list .label {
+      flex-shrink: 0;
+      width: 90px;
+      font-weight: 700;
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+
+    .info-list .value { flex: 1; }
+
+    /* ===== バッジ ===== */
+    .tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      border-radius: 100px;
+      padding: 3px 10px;
+      margin-bottom: 4px;
+    }
+
+    .tag-blue { background: var(--main-light); color: var(--main); }
+    .tag-yellow { background: #FFF3CC; color: #7A5800; }
+    .tag-orange { background: #FFF0E0; color: #BB4400; }
+    .tag-green { background: #E8FAF0; color: #147A3B; }
+    .tag-red { background: #FDECEA; color: #C0392B; }
+
+    /* ===== 強調ボックス ===== */
+    .notice-box {
+      background: #FFF3CC;
+      border-left: 4px solid var(--accent-yellow);
+      border-radius: 0 8px 8px 0;
+      padding: 14px 16px;
+      margin: 16px 0;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .notice-box.info {
+      background: var(--main-light);
+      border-color: var(--main);
+    }
+
+    .notice-box.orange {
+      background: #FFF0E0;
+      border-color: var(--accent-orange);
+    }
+
+    /* ===== コース比較 ===== */
+    .course-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .course-card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .course-card.pro {
+      border: 2px solid var(--main);
+    }
+
+    .course-name {
+      font-size: 13px;
+      font-weight: 900;
+      margin-bottom: 6px;
+    }
+
+    .course-num {
+      font-size: 28px;
+      font-weight: 900;
+      color: var(--main);
+      line-height: 1;
+    }
+
+    .course-unit {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* ===== お知らせカード ===== */
+    .news-card {
+      background: var(--card-bg);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 10px;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .news-icon {
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .news-content { flex: 1; }
+
+    .news-date {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .news-text {
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.5;
+    }
+
+    .news-card.closed {
+      border-left: 3px solid var(--accent-orange);
+    }
+
+    /* ===== 本文テキスト ===== */
+    .body-text {
+      font-size: 15px;
+      line-height: 1.9;
+      color: var(--text);
+    }
+
+    .body-text p + p {
+      margin-top: 14px;
+    }
+
+    /* ===== アドレスボックス ===== */
+    .address-card {
+      background: var(--card-bg);
+      border-radius: var(--radius-sm);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    .address-card strong {
+      display: block;
+      font-size: 16px;
+      font-weight: 900;
+      margin-bottom: 4px;
+    }
+
+    /* ===== 手順ステップ ===== */
+    .steps {
+      list-style: none;
+      counter-reset: step;
+    }
+
+    .steps li {
+      counter-increment: step;
+      position: relative;
+      padding: 16px 16px 16px 56px;
+      background: var(--card-bg);
+      border-radius: var(--radius-sm);
+      margin-bottom: 10px;
+      box-shadow: var(--shadow);
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .steps li::before {
+      content: counter(step);
+      position: absolute;
+      left: 16px;
+      top: 16px;
+      background: var(--main);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 900;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .steps li strong {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    /* ===== LINE section ===== */
+    #line-section {
+      text-align: center;
+    }
+
+    .line-section-inner {
+      background: linear-gradient(135deg, #E8FAF0 0%, #EBF1FC 100%);
+      border-radius: var(--radius);
+      padding: 32px 20px;
+    }
+
+    /* ===== レスポンシブ ===== */
+    @media (min-width: 600px) {
+      .hero-title { font-size: 32px; }
+      .section-title { font-size: 26px; }
+      .jump-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    @media (max-width: 360px) {
+      .hero-title { font-size: 22px; }
+      .course-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===== ファーストビュー ===== -->
+<section id="hero">
+  <div class="container">
+    <div class="fade-in">
+      <span class="hero-badge">🎨 出展者専用ページ</span>
+      <h1 class="hero-title">第4回 100人のアーティスト展<br>2026夏</h1>
+      <span class="hero-sub">出展者専用ページ</span>
+      <p class="hero-body">
+        出展方法・締切・FAQ・搬入搬出・最新情報をまとめています。<br>
+        困ったらまずこのページをご確認ください。
+      </p>
+
+      <div class="hero-date-card">
+        <div class="hero-date-icon">📅</div>
+        <div class="hero-date-content">
+          <strong>2026年8月1日（土）〜8月3日（月）</strong>
+          ART BASE kmy｜福岡市博多区神屋町4-2
+        </div>
+      </div>
+
+      <!-- LINE URL: https://lin.ee/zqqE6l0 -->
+      <a href="https://lin.ee/zqqE6l0" target="_blank" rel="noopener" class="btn btn-line">💬 公式LINEで問い合わせる</a>
+      <!-- 作品提出フォームURL: 以下を差し替えてください -->
+      <a href="#" class="btn btn-primary">📤 作品提出フォームへ</a>
+      <a href="#faq" class="btn btn-outline">❓ FAQを見る</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ジャンプメニュー ===== -->
+<section id="jump-menu">
+  <div class="container">
+    <div class="fade-in">
+      <h2 class="jump-title">何を知りたいですか？</h2>
+      <div class="jump-grid">
+        <a href="#about" class="jump-btn">🎨 展示会について</a>
+        <a href="#overview" class="jump-btn">📋 出展概要</a>
+        <a href="#everyone" class="jump-btn">🌸 誰でもエントリー</a>
+        <a href="#pro" class="jump-btn">⭐ プロフェッショナル</a>
+        <a href="#edit" class="jump-btn">✏️ 申請内容の編集</a>
+        <a href="#transport" class="jump-btn">🚚 搬入・搬出</a>
+        <a href="#sales" class="jump-btn">🛒 販売について</a>
+        <a href="#faq" class="jump-btn">❓ FAQ</a>
+        <a href="#news" class="jump-btn">📢 最新情報</a>
+        <!-- LINE URL: https://lin.ee/zqqE6l0 -->
+        <a href="https://lin.ee/zqqE6l0" target="_blank" rel="noopener" class="jump-btn line">💬 公式LINE</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SECTION 1: 展示会について ===== -->
+<section id="about">
+  <div class="container">
+    <div class="fade-in">
+      <span class="section-label">About</span>
+      <h2 class="section-title">100人のアーティスト展とは</h2>
+      <div class="body-text">
+        <p>100人のアーティスト展は、<br>「誰でも参加できるアート展を開催したい」<br>という想いから始まりました。</p>
+        <p>子どもも、大人も、障がいのある方も、<br>初めて作品を発表する方も、<br>プロとして活動する方も。</p>
+        <p>それぞれの「大事なもの」を持ち寄り、<br>ひとつの空間に並ぶことで、<br>価値観の違いそのものがアートになる。</p>
+        <p>そんな参加型のアート展です。</p>
+      </div>
+
+      <div class="notice-box" style="margin-top: 24px;">
+        <strong>失敗できる場所は、挑戦できる場所。</strong><br>
+        失敗が許されにくい社会だからこそ、私たちは、失敗できる場所を作りたいと思っています。<br><br>
+        初めて描く。初めて人前に出す。初めて展示する。<br>
+        その一歩を応援するために、この展示会を続けています。
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SECTION 2: 出展概要 ===== -->
+<section id="overview">
+  <div class="container">
+    <div class="fade-in">
+      <span class="section-label">Overview</span>
+      <h2 class="section-title">出展概要</h2>
+
+      <div class="card">
+        <ul class="info-list">
+          <li>
+            <span class="label">開催日</span>
+            <span class="value">2026年8月1日（土）〜8月3日（月）</span>
+          </li>
+          <li>
+            <span class="label">会場</span>
+            <span class="value">ART BASE kmy<br>福岡市博多区神屋町4-2</span>
+          </li>
+          <li>
+            <span class="label">テーマ</span>
+            <span class="value"><strong>100人で描く「大事なもの」</strong></span>
+          </li>
+        </ul>
+      </div>
+
+      <h3 style="font-size: 16px; font-weight: 700; margin: 20px 0 12px;">テーマについて</h3>
+      <div class="card">
+        <div style="margin-bottom: 12px;">
+          <span class="tag tag-blue">当たり前に気づく</span>
+          <p style="font-size: 14px; color: var(--text-light); margin-top: 4px;">日常の中に埋もれているものに目を向ける</p>
+        </div>
+        <div style="margin-bottom: 12px;">
+          <span class="tag tag-yellow">100人で一つの作品を作る</span>
+          <p style="font-size: 14px; color: var(--text-light); margin-top: 4px;">価値観の違いが集まるとアートになる</p>
+        </div>
+        <div>
+          <span class="tag tag-orange">大事なものを可視化する</span>
+          <p style="font-size: 14px; color: var(--text-light); margin-top: 4px;">自分にとって本当に大切なものを描く</p>
+        </div>
+      </div>
+
+      <h3 style="font-size: 16px; font-weight: 700; margin: 20px 0 12px;">組織</h3>
+      <div class="card">
+        <ul class="info-list">
+          <li><span class="label">主催</span><span class="value">一般社団法人ART FOR BEING</span></li>
+          <li><span class="label">協力</span><span class="value">ART BASE kmy</span></li>
+          <li><span class="label">広報</span><span class="value">FUKRATS inc.</span></li>
+          <li><span class="label">特別協力</span><span class="value">間田デザイン</span></li>
+          <li><span class="label">運営協力</span><span class="value">バンタンゲームアカデミー</span></li>
+        </ul>
+      </div>
+
+      <h3 style="font-size: 16px; font-weight: 700; margin: 20px 0 12px;">出展コース</h3>
+      <div class="course-grid">
+        <div class="course-card">
+          <p class="course-name">🌸 誰でもエントリー</p>
+          <p style="font-size: 12px; color: var(--text-muted);">データ提出 / 印刷展示</p>
+        </div>
+        <div class="course-card pro">
+          <p class="course-name">⭐ プロフェッショナル</p>
+          <p style="font-size: 12px; color: var(--text-muted);">実物作品の展示</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <p class="card-title">💰 出展料</p>
+        <ul class="info-list">
+          <li><span class="label">一般</span><span class="value"><strong>5,000円</strong></span></li>
+          <li><span class="label">子ども・<br>障がい者</span><span class="value"><strong>無料</strong></span></li>
+        </ul>
+        <div class="notice-box" style="margin-top: 8px; font-size: 13px;">
+          ※ 子ども・障がい者が両方のコースに出展する場合は5,000円
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SECTION 3: 誰でもエントリー ===== -->
+<section id="everyone">
+  <div class="container">
+    <div class="fade-in">
+      <span class="section-label">Entry</span>
+      <h2 class="section-title">🌸 誰でもエントリー</h2>
+
+      <div class="notice-box info" style="margin-bottom: 20px;">
+        作品データを送付いただき、アクリルブロックに印刷して展示します。
+      </div>
+
+      <div class="card">
+        <ul class="info-list">
+          <li>
+            <span class="label">作品数</span>
+            <span class="value">82作品予定</span>
+          </li>
+          <li>
+            <span class="label">締切</span>
+            <span class="value"><strong style="color: var(--accent-orange);">6月15日（月）</strong></span>
+          </li>
+          <li>
+            <span class="label">データ形式</span>
+            <span class="value">特に指定なし<br><span style="font-size: 13px; color: var(--text-muted);">JPEG・PNG・PDF など</span></span>
+          </li>
+          <li>
+            <span class="label">販売</span>
+            <span class="value">販売なし</span>
+          </li>
+        </ul>
+      </div>
+
+      <h3 style="font-size: 16px; font-weight: 700; margin: 20px 0 12px;">提出するもの</h3>
+      <div class="card">
+        <ul style="padding-left: 20px; font-size: 14px; line-height: 2;">
+          <li>作品データ（できるだけ高画質で）</li>
+          <li>作品タイトル</li>
+          <li>パンフレット掲載コメント</li>
+        </ul>
+      </div>
+
+      <!-- 作品提出フォームURL: 以下を差し替えてください -->
+      <a href="#" class="btn btn-primary" style="margin-top: 8px;">📤 作品提出フォームへ</a>
+
+      <h3 style="font-size: 16px; font-weight: 700; margin: 24px 0 12px;">展示後の巡回展示について</h3>
+      <div class="notice-box orange">
+        <strong>📍 こちらは「誰でもエントリー作品」のみ対象です。</strong><br>
+        プロフェッショナル作品の巡回展示はありません。
+      </div>
+      <div class="card" style="margin-top: 12px;">
+        <p style="font-size: 14px; line-height: 1.8;">
+          100人のアーティスト展終了後、<strong>天神 ONE FUKUOKA BLDG.（ワンビル）内 蔦屋書店</strong>にて展示予定です。<br>
+          その後、<strong>プリンスホテルももち浜</strong>にて展示予定です。
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SECTION 4: プロフェッショナル ===== -->
+<section id="pro">
+  <div class="container">
+    <div class="fade-in">
+      <span class="section-label">Professional</span>
+      <h2 class="section-title">⭐ プロフェッショナル</h2>
+
+      <div class="notice-box info" style="margin-bottom: 20px;">
+        ご自身の作品（実物）を展示します。
+      </div>
+
+      <div class="card">
+        <ul class="info-list">
+          <li>
+            <span class="label">規定サイズ</span>
+            <span class="value">平面・立体ともに<br><strong>60cm × 60cm以内</strong></span>
+          </li>
+          <li>
+            <span class="label">写真締切</span>
+            <span class="value"><strong style="color: var(--accent-orange);">6月30日（火）</strong><br>
+            <span style="font-size: 13px; color: var(--text-muted);">パンフレット掲載用の写真提出期限<br>作品本体は当日までで構いません</span></span>
+          </li>
+          <li>
+            <span class="label">販売</span>
+            <span class="value"><span class="tag tag-green">販売可能</span></span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="notice-box" style="margin: 12px 0;">
+        締切に間に合わない場合は、事前に事務局までご連絡ください。
+      </div>
+
+      <h3 style="font-size: 16px; font-weight: 700; margin: 20px 0 12px;">提出するもの</h3>
+      <div class="card">
+        <ul style="padding-left: 20px; font-size: 14px; line-height: 2;">
+          <li>作品写真</li>
+          <li>作品タイトル</li>
+          <li>パンフレット掲載コメント</li>
+          <li>キャプション</li>
+          <li>販売価格（希望者のみ）</li>
+        </ul>
+      </div>
+
+      <!-- プロフェッショナル申請フォームURL: 以下を差し替えてください -->
+      <a href="#" class="btn btn-primary" style="margin-top: 8px;">📤 プロフェッショナル申請フォームへ</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SECTION 5: 申請内容の編集 ===== -->
+<section id="edit">
+  <div class="container">
+    <div class="fade-in">
+      <span class="section-label">Edit</span>
+      <h2 class="section-title">✏️ 申請後の内容修正について</h2>
+
+      <p class="body-text" style="margin-bottom: 20px;">申請後に内容を修正したい場合は、以下の方法で編集できます。</p>
+
+      <ol class="steps">
+        <li>
+          <strong>申請画面でメールアドレスを確認する</strong>
+          申請時に「返信に表示するメールアドレスとして記録する」にチェックを入れてください。
+        </li>
+        <li>
+          <strong>送信直後に表示される画面から編集する</strong>
+          送信後に表示される画面の「回答を編集」から編集できます。
+        </li>
+        <li>
+          <strong>Googleフォームから届くメールから編集する</strong>
+          <a href="mailto:forms-receipts-noreply@google.com" style="color: var(--main);">forms-receipts-noreply@google.com</a> から届くメール内の「回答を編集」ボタンから編集できます。
+        </li>
+      </ol>
+
+      <div class="notice-box orange" style="margin-top: 16px;">
+        <strong>上記の方法でできない場合</strong><br>
+        ① 公式LINEまたはメールにてご連絡ください（運営が直接編集します）<br>
+        ② もう一度、新規で申請してください
+        <br><br>
+        ※ 新規申請の場合は重複申請になります。その旨を運営へお知らせください。
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SECTION 6: 搬入・搬出 ===== -->
+<section id="transport">
+  <div class="container">
+    <div class="fade-in">
+      <span class="section-label">Transport</span>
+      <h2 class="section-title">🚚 プロフェッショナル 搬入・搬出</h2>
+
+      <div class="card">
+        <p class="card-title">📦 作品受取期間（郵送）</p>
+        <p style="font-size: 20px; font-weight: 900; color: var(--main);">7月18日（土）〜7月26日（日）</p>
+        <p style="font-size: 13px; color: var(--text-muted); margin-top: 4px;">この期間内に届くようにお送りください</p>
+      </div>
+
+      <div class="card">
+        <p class="card-title">📍 送付先</p>
+        <div class="address-card">
+          <strong>ART BASE KMY 宛</strong>
+          〒812-0022<br>
+          福岡県福岡市博多区神屋町4-2<br>
+          TEL：080-7981-3392
+        </div>
+      </div>
+
+      <div class="card">
+        <p class="card-title">🔧 設置について</p>
+        <p style="font-size: 14px; line-height: 1.8;">
+          7月27日（月）〜7月31日（金）に<strong>運営側ですべて対応</strong>します。<br>
+          出展者様の持ち込み・設置は不要です。
+        </p>
+        <div class="notice-box info" style="margin-top: 10px;">
+          直接持ち込みの場合は、7月27日（月）〜7月31日（金）にART BASE kmyへお持ち込みください。
+        </div>
+      </div>
+
+      <div class="card">
+        <p class="card-title">🏠 持ち帰り・返送</p>
+        <ul class="info-list">
+          <li>
+            <span class="label">持ち帰り</span>
+            <span class="value">最終日 <strong>8月3日（月）</strong>を予定<br>
+            <span style="font-size: 13px; color: var(--text-muted);">難しい場合は個別にご相談ください</span></span>
+          </li>
+          <li>
+            <span class="label">返送</span>
+            <span class="value">佐川急便の<strong>着払い伝票</strong>に返送先住所を記入のうえ、作品に同梱してください</span>
+          </li>
+        </ul>
+        <div class="notice-box orange" style="margin-top: 8px;">
+          ⚠️ 着払い伝票がない場合、返送対応ができない場合があります。
+        </div>
+      </div>
+
+      <div class="card">
+        <p class="card-title">返送不要の場合</p>
+        <p style="font-size: 14px; line-height: 1.8; color: var(--text-light);">
+          返送不要・お持ち帰り不可の場合は、運営側で一定期間保管後、<strong>個別確認のうえ対応</strong>します。
+          確認なしにすぐ破棄することはありません。<br><br>
+          ただし、保管には限りがありますので、返送やお持ち帰りが難しい方は<strong>事前にご相談ください</strong>。
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SECTION 7: パンフレット・キャプション ===== -->
+<section id="pamphlet">
+  <div class="container">
+    <div class="fade-in">
+      <span class="section-label">Pamphlet</span>
+      <h2 class="section-title">📄 パンフレット・キャプションについて</h2>
+      <div class="notice-box">
+        100人以上の作品を掲載するため、パンフレットやキャプションにはスペースの制限があります。<br><br>
+        いただいた文章は、読みやすさや掲載スペースの都合上、<strong>一部編集・要約させていただく場合</strong>があります。<br>
+        文字数が少なくなる可能性がありますので、あらかじめご了承ください。
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SECTION 8: 販売について ===== -->
+<section id="sales">
+  <div class="container">
+    <div class="fade-in">
+      <span class="section-label">Sales</span>
+      <h2 class="section-title">🛒 販売について</h2>
+
+      <div class="card">
+        <ul class="info-list">
+          <li>
+            <span class="label">誰でも<br>エントリー</span>
+            <span class="value"><span class="tag tag-red">販売なし</span></span>
+          </li>
+          <li>
+            <span class="label">プロフェッ<br>ショナル</span>
+            <span class="value"><span class="tag tag-green">販売可能</span></span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="notice-box info" style="margin: 16px 0;">
+        販売価格や作品コメントについては、Googleフォームにて収集予定です。<br>
+        詳細は改めてご案内します。
+      </div>
+
+      <div class="card">
+        <p class="card-title">💛 大切にしていること</p>
+        <p style="font-size: 14px; line-height: 1.9; color: var(--text-light);">
+          100人のアーティスト展は、販売を目的とした展示会ではありません。<br>
+          ただし、作品を販売してはいけないという意味ではありません。<br><br>
+          私たちが最も大切にしているのは、<strong>人がチャレンジできる場所を作ること</strong>です。<br><br>
+          子どもや初めて出展する方、障がいのある方、自信がない方も安心して参加できる場所にしたい。
+          その想いをご理解いただけると幸いです。
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SECTION 9: 展示場所 ===== -->
+<section id="display">
+  <div class="container">
+    <div class="fade-in">
+      <span class="section-label">Display</span>
+      <h2 class="section-title">📍 展示場所について</h2>
+      <div class="notice-box">
+        <strong>展示場所の指定はできません。</strong><br><br>
+        100人のアーティスト展の性質上、全体のバランスを見ながら運営側で配置いたします。<br><br>
+        出展者様の作品をできるだけ多くの方に見ていただけるよう、心を込めて展示いたします。
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SECTION 10: FAQ ===== -->
+<section id="faq">
+  <div class="container">
+    <div class="fade-in">
+      <span class="section-label">FAQ</span>
+      <h2 class="section-title">❓ よくある質問</h2>
+
+      <!-- FAQ 1 -->
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span class="q-badge">Q</span>
+          <span>直接持ち込み・直接持ち帰りの場合、郵送手続きは不要とのことですが、いつ・どこに持っていけばいいですか？</span>
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            <p>直接お持ち込みの方は、<strong>7月27日（月）〜7月31日（金）</strong>の期間に、会場のART BASE kmyまでお持ち込みください。</p>
+            <div class="address-box">
+              <strong>ART BASE kmy</strong><br>
+              〒812-0022<br>
+              福岡県福岡市博多区神屋町4-2
+            </div>
+            <p style="margin-top: 10px;">展示設置は運営側で対応しますので、出展者様による設置作業は不要です。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- FAQ 2 -->
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span class="q-badge">Q</span>
+          <span>作品はいつ持ち帰ればいいですか？</span>
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            <p>作品のお持ち帰りは、<strong>最終日 8月3日（月）</strong>を予定しています。</p>
+            <p>当日のお持ち帰りが難しい場合は、個別にご相談ください。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- FAQ 3 -->
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span class="q-badge">Q</span>
+          <span>作品の搬入期間はいつですか？ 郵送の場合。</span>
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            <p>郵送での作品受取期間は、<strong>7月18日（土）〜7月26日（日）</strong>です。</p>
+            <p>この期間内に会場へ届くようにお送りください。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- FAQ 4 -->
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span class="q-badge">Q</span>
+          <span>作品の送付先はどこですか？</span>
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            <div class="address-box">
+              <strong>ART BASE KMY 宛</strong><br>
+              〒812-0022<br>
+              福岡県福岡市博多区神屋町4-2<br>
+              TEL：080-7981-3392
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FAQ 5 -->
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span class="q-badge">Q</span>
+          <span>郵送で返送してほしい場合は、どうすればいいですか？</span>
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            <p>郵送返送をご希望の方は、<strong>佐川急便の着払い伝票</strong>に返送先住所をご記入のうえ、作品に同梱してください。</p>
+            <p style="margin-top: 10px; color: var(--accent-orange); font-weight: 700;">⚠️ 着払い伝票がない場合、返送対応ができない場合がありますのでご注意ください。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- FAQ 6 -->
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span class="q-badge">Q</span>
+          <span>返送不要の場合は、作品は破棄されるということですか？</span>
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            <p>原則として、作品は出展者様ご自身でお持ち帰りいただくか、返送手続きをお願いしています。</p>
+            <p>返送不要・お持ち帰り不可の場合は、運営側で一定期間保管後、<strong>個別確認のうえ対応</strong>いたします。</p>
+            <p>大切な作品ですので、<strong>確認なしにすぐ破棄することはありません。</strong></p>
+            <p>ただし、保管には限りがありますので、返送やお持ち帰りが難しい方は事前にご相談ください。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- FAQ 7 -->
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span class="q-badge">Q</span>
+          <span>自分で作品を設置する必要はありますか？</span>
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            <p>いいえ、<strong>設置はすべて運営側で対応</strong>します。</p>
+            <p>7月27日（月）〜7月31日（金）の期間に、運営側ですべて設置作業を行います。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- FAQ 8 -->
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span class="q-badge">Q</span>
+          <span>展示場所は選べますか？</span>
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            <p>恐れ入りますが、<strong>展示場所の指定はできません。</strong></p>
+            <p>100人のアーティスト展の性質上、全体のバランスを見ながら運営側で配置いたします。</p>
+            <p>出展者様の作品をできるだけ多くの方に見ていただけるよう、心を込めて展示いたします。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- FAQ 9 -->
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span class="q-badge">Q</span>
+          <span>立体作品も展示できますか？また、作品のサイズ制限を教えてください。</span>
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            <p>はい、<strong>立体作品も展示可能</strong>です。</p>
+            <p>プロフェッショナル枠の規定サイズは、平面作品・立体作品ともに <strong>60cm × 60cm以内</strong>です。</p>
+            <p>展示スペースの都合上、立体作品の場合は底面積がこのサイズ内に収まるようお願いいたします。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- FAQ 10 -->
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span class="q-badge">Q</span>
+          <span>以前は作品に金額を付けて販売していましたが、今回も販売できますか？</span>
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            <p>はい、<strong>販売価格を付けることは可能</strong>です。</p>
+            <p>今後、作品の金額や作品コメントなどをGoogleフォームにて収集する予定です。</p>
+            <p>詳細は改めてご案内いたします。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- FAQ 11 -->
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span class="q-badge">Q</span>
+          <span>作品コメントは必要ですか？</span>
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            <p>はい、<strong>必要</strong>となります。</p>
+            <p>後日改めてご案内予定のGoogleフォームにて、作品コメント・販売価格などを合わせて収集させていただきます。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- FAQ 12 -->
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span class="q-badge">Q</span>
+          <span>締切に間に合わない場合はどうしたらいいですか？</span>
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            <p>締切に間に合わない場合は、<strong>事前に事務局までご連絡ください。</strong></p>
+            <p>プロフェッショナル枠は、パンフレット掲載用の写真提出期限が<strong>6月30日（火）</strong>となっております。作品本体の搬入は期日まで可能ですが、遅れる可能性がある場合は早めのご相談をお願いいたします。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- FAQ 13 -->
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span class="q-badge">Q</span>
+          <span>展示後、巡回展にも展示されますか？</span>
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            <p>はい、予定されています。</p>
+            <p>8月中に<strong>天神のONE FUKUOKA BLDG.内 蔦屋書店</strong>、その後<strong>プリンスホテル ももち浜</strong>での展示が予定されています。</p>
+            <p style="margin-top: 8px; color: var(--accent-orange); font-weight: 700;">⚠️ 巡回展は「誰でもエントリー作品」のみ対象です。プロフェッショナル作品の巡回展示はありません。</p>
+            <p style="margin-top: 6px; color: var(--text-muted); font-size: 13px;">※巡回展の詳細は、改めてご案内いたします。</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== SECTION 11: 最新情報 ===== -->
+<section id="news">
+  <div class="container">
+    <div class="fade-in">
+      <span class="section-label">News</span>
+      <h2 class="section-title">📢 最新のお知らせ</h2>
+
+      <!-- ここにお知らせカードを追加・編集してください -->
+      <div class="news-card closed">
+        <div class="news-icon">🔴</div>
+        <div class="news-content">
+          <p class="news-date">2026年6月</p>
+          <p class="news-text">出展者104名となり、募集は終了しました</p>
+        </div>
+      </div>
+
+      <div class="news-card">
+        <div class="news-icon">⏰</div>
+        <div class="news-content">
+          <p class="news-date">締切情報</p>
+          <p class="news-text">誰でもエントリー 締切：<strong>6月15日</strong></p>
+        </div>
+      </div>
+
+      <div class="news-card">
+        <div class="news-icon">⏰</div>
+        <div class="news-content">
+          <p class="news-date">締切情報</p>
+          <p class="news-text">プロフェッショナル 写真提出締切：<strong>6月30日</strong></p>
+        </div>
+      </div>
+
+      <div class="news-card">
+        <div class="news-icon">📦</div>
+        <div class="news-content">
+          <p class="news-date">搬入情報</p>
+          <p class="news-text">プロフェッショナル 作品受取期間：<strong>7月18日〜7月26日</strong></p>
+        </div>
+      </div>
+
+      <div class="news-card">
+        <div class="news-icon">🎉</div>
+        <div class="news-content">
+          <p class="news-date">開催情報</p>
+          <p class="news-text">展示開始：<strong>8月1日（土）</strong></p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== SECTION 12: 公式LINE ===== -->
+<section id="line-section">
+  <div class="container">
+    <div class="fade-in line-section-inner">
+      <span class="section-label">Contact</span>
+      <h2 class="section-title" style="margin-top: 10px;">解決しない場合はこちら</h2>
+      <p style="font-size: 14px; color: var(--text-light); margin-bottom: 24px; line-height: 1.8;">
+        出展に関するご質問は、<br>
+        出展者用公式LINEよりお問い合わせください。<br>
+        <br>
+        ただし、まずはこのページをご確認いただけると助かります。
+      </p>
+      <!-- LINE URL: https://lin.ee/zqqE6l0 -->
+      <a href="https://lin.ee/zqqE6l0" target="_blank" rel="noopener" class="btn btn-line">💬 公式LINEで問い合わせる</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== フッター ===== -->
+<footer style="background: #F0EDE4; padding: 32px 16px; text-align: center; border-top: 1px solid var(--border);">
+  <p style="font-size: 15px; font-weight: 700; margin-bottom: 6px;">第4回 100人のアーティスト展 2026夏</p>
+  <p style="font-size: 13px; color: var(--text-muted);">100人のアーティスト展実行委員会</p>
+</footer>
+
+<!-- ===== 固定ナビ（スマホ下部）===== -->
+<nav id="bottom-nav" role="navigation" aria-label="クイックナビ">
+  <a href="#hero" class="nav-item">
+    <span class="nav-icon">🏠</span>
+    <span>TOP</span>
+  </a>
+  <a href="#overview" class="nav-item">
+    <span class="nav-icon">📋</span>
+    <span>出展概要</span>
+  </a>
+  <a href="#everyone" class="nav-item">
+    <span class="nav-icon">🌸</span>
+    <span>誰でも</span>
+  </a>
+  <a href="#pro" class="nav-item">
+    <span class="nav-icon">⭐</span>
+    <span>プロ</span>
+  </a>
+  <a href="#faq" class="nav-item">
+    <span class="nav-icon">❓</span>
+    <span>FAQ</span>
+  </a>
+  <!-- LINE URL: https://lin.ee/zqqE6l0 -->
+  <a href="https://lin.ee/zqqE6l0" target="_blank" rel="noopener" class="nav-item line-nav">
+    <span class="nav-icon">💬</span>
+    <span>LINE</span>
+  </a>
+</nav>
+
+<script>
+  // ===== FAQアコーディオン =====
+  function toggleFaq(btn) {
+    const item = btn.closest('.faq-item');
+    const answer = item.querySelector('.faq-answer');
+    const isOpen = item.classList.contains('open');
+
+    // 他を閉じる
+    document.querySelectorAll('.faq-item.open').forEach(el => {
+      el.classList.remove('open');
+      el.querySelector('.faq-answer').style.maxHeight = '0';
+    });
+
+    // クリックしたものを開閉
+    if (!isOpen) {
+      item.classList.add('open');
+      answer.style.maxHeight = answer.scrollHeight + 'px';
+    }
+  }
+
+  // ===== フェードイン（Intersection Observer）=====
+  const fadeEls = document.querySelectorAll('.fade-in');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08 });
+
+  fadeEls.forEach(el => observer.observe(el));
+
+  // ===== スムーズスクロール（固定ナビ高さ分オフセット）=====
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const href = a.getAttribute('href');
+      if (href === '#') return;
+      const target = document.querySelector(href);
+      if (!target) return;
+      e.preventDefault();
+      const offset = 16;
+      const top = target.getBoundingClientRect().top + window.pageYOffset - offset;
+      window.scrollTo({ top, behavior: 'smooth' });
+    });
+  });
+</script>
+
+</body>
+</html>
