@@ -85,6 +85,34 @@
     .hero-date-content { font-size: 13px; }
     .hero-date-content strong { display: block; font-size: 15px; font-weight: 700; margin-bottom: 2px; }
 
+    .hero-news-ticker {
+      display: flex; align-items: center; gap: 10px; background: #fff; border-radius: var(--radius-sm);
+      padding: 11px 14px; margin-bottom: 24px; text-decoration: none; color: var(--text);
+      overflow: hidden; position: relative;
+      box-shadow: var(--shadow), 0 0 0 1px rgba(201,169,97,0.3);
+      animation: news-glow 2.2s ease-in-out infinite;
+    }
+    .hero-news-icon { font-size: 16px; flex-shrink: 0; }
+    .hero-news-label { font-size: 11px; font-weight: 900; color: var(--main); flex-shrink: 0; white-space: nowrap; }
+    .hero-news-track { position: relative; flex: 1; height: 18px; overflow: hidden; white-space: nowrap; }
+    .hero-news-track-inner {
+      position: absolute; top: 0; left: 0; display: flex; white-space: nowrap;
+      animation: news-marquee linear infinite;
+    }
+    .hero-news-track-inner span.hero-news-item {
+      font-size: 13px; font-weight: 700; white-space: nowrap; padding-right: 48px;
+    }
+    .hero-news-arrow { font-size: 16px; color: var(--text-muted); flex-shrink: 0; }
+
+    @keyframes news-marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+    @keyframes news-glow {
+      0%, 100% { box-shadow: var(--shadow), 0 0 0 1px rgba(201,169,97,0.25), 0 0 0 0 rgba(201,169,97,0.35); }
+      50% { box-shadow: var(--shadow), 0 0 0 1px rgba(201,169,97,0.55), 0 0 14px 3px rgba(201,169,97,0.45); }
+    }
+
     /* ===== ジャンプメニュー ===== */
     #jump-menu { background: var(--card-bg); border-bottom: none; padding: 32px 0; }
     .jump-title { font-size: 18px; font-weight: 900; margin-bottom: 16px; text-align: center; }
@@ -216,9 +244,16 @@
         <div class="hero-date-icon">📅</div>
         <div class="hero-date-content">
           <strong>2026年8月1日（土）〜8月3日（月）</strong>
+          10:00〜20:00<span style="font-size: 12px; color: var(--text-muted);">（最終日8月3日は10:00〜18:00）</span><br>
           ART BASE kmy｜福岡市博多区神屋町4-2
         </div>
       </div>
+      <a href="#news" class="hero-news-ticker" id="hero-news-ticker" aria-label="最新のお知らせ">
+        <span class="hero-news-icon">📢</span>
+        <span class="hero-news-label">最新のお知らせ</span>
+        <span class="hero-news-track" id="hero-news-track"></span>
+        <span class="hero-news-arrow">›</span>
+      </a>
       <!-- LINE URL -->
       <a href="https://lin.ee/vs7y4mi" target="_blank" rel="noopener" class="btn btn-line">💬 出展者専用公式LINEで問い合わせる</a>
       <!-- 作品提出フォームURL -->
@@ -813,26 +848,19 @@
       <span class="section-label">News</span>
       <h2 class="section-title">📢 最新のお知らせ</h2>
 
-      <!-- ここにお知らせカードを追加・編集してください -->
-      <div class="news-card closed">
-        <div class="news-icon">🔴</div>
+      <!-- ここにお知らせカードを追加・編集してください（新しい順） -->
+      <div class="news-card">
+        <div class="news-icon">🎉</div>
         <div class="news-content">
-          <p class="news-date">2026年6月</p>
-          <p class="news-text">出展者104名となり、募集は終了しました</p>
+          <p class="news-date">開催情報</p>
+          <p class="news-text">開催日時決定：<strong>8月1日（土）〜8月3日（月）10:00〜20:00</strong>（最終日18:00まで）</p>
         </div>
       </div>
       <div class="news-card">
-        <div class="news-icon">⏰</div>
+        <div class="news-icon">🚚</div>
         <div class="news-content">
-          <p class="news-date">締切情報</p>
-          <p class="news-text">誰でもエントリー 締切：<strong>6月15日</strong></p>
-        </div>
-      </div>
-      <div class="news-card">
-        <div class="news-icon">⏰</div>
-        <div class="news-content">
-          <p class="news-date">締切情報</p>
-          <p class="news-text">プロフェッショナル 写真提出締切：<strong>6月30日</strong></p>
+          <p class="news-date">直接持ち込みルール</p>
+          <p class="news-text">7/27〜7/30：<strong>11:00〜20:00</strong>いつでも可<br>7/31（前日）：<strong>11:00〜17:00</strong>まで<br>配送は<strong>7/30必着</strong>／当日持ち込みは<strong>9:00〜9:30</strong>のみ</p>
         </div>
       </div>
       <div class="news-card">
@@ -843,10 +871,24 @@
         </div>
       </div>
       <div class="news-card">
-        <div class="news-icon">🎉</div>
+        <div class="news-icon">⏰</div>
         <div class="news-content">
-          <p class="news-date">開催情報</p>
-          <p class="news-text">展示開始：<strong>8月1日（土）</strong></p>
+          <p class="news-date">締切情報</p>
+          <p class="news-text">プロフェッショナル 写真提出締切：<strong>6月30日</strong></p>
+        </div>
+      </div>
+      <div class="news-card">
+        <div class="news-icon">⏰</div>
+        <div class="news-content">
+          <p class="news-date">締切情報</p>
+          <p class="news-text">誰でもエントリー 締切：<strong>6月15日</strong></p>
+        </div>
+      </div>
+      <div class="news-card closed">
+        <div class="news-icon">🔴</div>
+        <div class="news-content">
+          <p class="news-date">2026年6月</p>
+          <p class="news-text">出展者104名となり、募集は終了しました</p>
         </div>
       </div>
     </div>
@@ -901,6 +943,34 @@
       answer.style.maxHeight = answer.scrollHeight + 'px';
     }
   }
+
+  (function() {
+    const track = document.getElementById('hero-news-track');
+    if (!track) return;
+    const items = Array.from(document.querySelectorAll('#news .news-text')).map(el => el.textContent.trim());
+    if (!items.length) return;
+
+    const inner = document.createElement('div');
+    inner.className = 'hero-news-track-inner';
+
+    const buildSet = () => items.map(text => {
+      const span = document.createElement('span');
+      span.className = 'hero-news-item';
+      span.textContent = text;
+      return span;
+    });
+
+    buildSet().forEach(span => inner.appendChild(span));
+    buildSet().forEach(span => inner.appendChild(span));
+
+    track.appendChild(inner);
+
+    requestAnimationFrame(() => {
+      const setWidth = inner.scrollWidth / 2;
+      const speed = 60;
+      inner.style.animationDuration = (setWidth / speed) + 's';
+    });
+  })();
 
   const fadeEls = document.querySelectorAll('.fade-in');
   const observer = new IntersectionObserver((entries) => {
